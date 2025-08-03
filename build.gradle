@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'com'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    junitVersion = '5.10.2'
+}
+
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // Servlet API (provided by container, e.g., Tomcat)
+    providedCompile 'javax.servlet:javax.servlet-api:4.0.1'
+
+    // JSP & JSTL
+    implementation 'javax.servlet:jstl:1.2'
+
+    // Spring MVC
+    implementation 'org.springframework:spring-webmvc:5.3.36'
+
+    // Spring Security
+    implementation 'org.springframework.security:spring-security-web:5.8.5'
+    implementation 'org.springframework.security:spring-security-config:5.8.5'
+
+    // Thymeleaf
+    implementation 'org.thymeleaf:thymeleaf:3.1.2.RELEASE'
+    implementation 'org.thymeleaf:thymeleaf-spring5:3.1.2.RELEASE'
+
+    // Spring Data JPA (ORM)
+    implementation 'org.springframework.data:spring-data-jpa:2.7.18'
+
+    // JPA (Hibernate)
+    implementation 'org.hibernate:hibernate-core:5.6.15.Final'
+    implementation 'javax.persistence:javax.persistence-api:2.2'
+
+    // MySQL driver
+    runtimeOnly 'mysql:mysql-connector-java:8.0.33'
+
+    // Logging (optional but useful)
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+    runtimeOnly 'org.slf4j:slf4j-simple:1.7.36'
+
+    // Validation
+    implementation 'org.hibernate:hibernate-validator:6.2.5.Final'
+    implementation 'javax.validation:validation-api:2.0.1.Final'
+
+    testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+}
+
+test {
+    useJUnitPlatform()
+}
